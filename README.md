@@ -1,48 +1,43 @@
-# 📡 projeto-iot-esp32-mqtt
+# ESP32 MQTT | IoT Project
 
-Projeto de **Internet das Coisas (IoT)** que usa um **ESP32** para coletar dados de sensores e enviá-los via **MQTT** para um broker, permitindo monitoramento e tratamento em tempo real.
+An embedded systems project demonstrating sensor telemetry using Wi-Fi and MQTT.
 
----
+## Overview
 
-## 📌 Sobre o projeto
+An ESP32 reads a potentiometer and publishes measurements to an MQTT broker. Subscribers such as Node-RED can process and visualize the readings.
 
-Este projeto demonstra a comunicação entre um dispositivo embarcado e uma plataforma de dados usando o protocolo MQTT, no modelo **publish/subscribe**.
+## Technology stack
 
-O ESP32 se conecta ao Wi-Fi, lê os dados do **potenciometro** e publica as leituras em tópicos de um broker MQTT. Outros clientes como **Node-RED / dashboard** assinam esses tópicos para receber, tratar e exibir as informações.
+| Component | Role |
+| --- | --- |
+| ESP32 | Embedded controller |
+| Potentiometer | Analog input |
+| WiFi.h | Network connectivity |
+| PubSubClient | MQTT client |
+| HiveMQ | MQTT broker |
+| Node-RED | Data processing and visualization |
 
-## 🛠️ Tecnologias e componentes
+## Architecture
 
-**Hardware**
-- ESP32
-- [Outros componentes: protoboard, jumpers, LED, relé etc.]
-
-**Software**
-- Node-RED
-- Protocolo MQTT
-- Broker: HiveMQ
-
-**Bibliotecas**
-- `WiFi.h`
-- `PubSubClient`
-
-## 📂 Estrutura do repositório
-
-```
-projeto-iot-esp32-mqtt/
-├── projeto-iot-esp32-mqtt/   # Código-fonte do projeto
-└── README.md
+```mermaid
+flowchart LR
+    P[Potentiometer] --> E[ESP32]
+    E -->|MQTT publish| B[HiveMQ]
+    B -->|MQTT subscribe| N[Node-RED]
 ```
 
-## 🔌 Ligações (circuito)
+## Project structure
 
-| Componente     | Pino do ESP32 |
-|----------------|---------------|
-| Led            | GPIO GND e 2  |
-| Broker         | GPIO GND e 15 |
-| Potenciometro  | GPIO GND e 15 |
+The firmware is located in the `projeto-iot-esp32-mqtt/` directory.
 
+## Getting started
 
-## 👤 Autor
+Open the firmware in an ESP32-compatible Arduino development environment, install the required libraries and review the pin definitions and MQTT configuration before running the project.
 
-**Arthur Miguel Schlichting**
-- GitHub: [@arthurSchgg](https://github.com/arthurSchgg)
+## Security notes
+
+Do not commit Wi-Fi passwords or broker credentials. Public MQTT brokers are intended for non-sensitive demonstration data. Use unique topic names to avoid collisions.
+
+## Author
+
+[Arthur Miguel Schlichting](https://github.com/arthurSchgg)
